@@ -1,0 +1,19 @@
+Ошибка при получении счетчика заказов за сегодня: Message: 
+Stacktrace:
+0   chromedriver                        0x000000010131fdfc cxxbridge1$str$ptr + 3031016
+1   chromedriver                        0x0000000101317cb8 cxxbridge1$str$ptr + 2997924
+2   chromedriver                        0x0000000100e12b90 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 74192
+3   chromedriver                        0x0000000100e59ab4 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 364788
+4   chromedriver                        0x0000000100e9aa28 _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 630888
+5   chromedriver                        0x0000000100e4e22c _RNvCsgXDX2mvAJAg_7___rustc35___rust_no_alloc_shim_is_unstable_v2 + 317548
+6   chromedriver                        0x00000001012e4194 cxxbridge1$str$ptr + 2786176
+7   chromedriver                        0x00000001012e7900 cxxbridge1$str$ptr + 2800364
+8   chromedriver                        0x00000001012c442c cxxbridge1$str$ptr + 2655768
+9   chromedriver                        0x00000001012e8170 cxxbridge1$str$ptr + 2802524
+10  chromedriver                        0x00000001012b4e10 cxxbridge1$str$ptr + 2592764
+11  chromedriver                        0x000000010130714c cxxbridge1$str$ptr + 2929464
+12  chromedriver                        0x00000001013072cc cxxbridge1$str$ptr + 2929848
+13  chromedriver                        0x0000000101317910 cxxbridge1$str$ptr + 2996988
+14  libsystem_pthread.dylib             0x000000018357fc0c _pthread_start + 136
+15  libsystem_pthread.dylib             0x000000018357ab80 thread_start + 8
+
