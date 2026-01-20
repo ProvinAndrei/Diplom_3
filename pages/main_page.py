@@ -3,6 +3,8 @@ from pages.base_page import BasePage
 from locators.main_locators import MainLocators
 import allure
 from config import Config
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.common.exceptions import TimeoutException
 
 
 class MainPage(BasePage):
@@ -46,8 +48,8 @@ class MainPage(BasePage):
     def click_personal_account_btn(self):
         self.click(self.base_locators.PERSONAL_ACCOUNT_BTN)
 
-    # Ингридиента
-    @allure.step('Тап по первому ингридиенту "Флюоресцентная булка R2-D3"')
+    # Ингредиенты
+    @allure.step('Тап по первому ингредиенту "Флюоресцентная булка R2-D3"')
     def click_first_bun_ingredient(self):
         self.click(self.main_locators.INGREDIENT_FLUORESCENT_BUN)
 
@@ -57,11 +59,11 @@ class MainPage(BasePage):
 
     @allure.step('Проверяем, что на странице есть модальное окно "Детали ингредиента"')
     def assert_ingredients_modal_window_elements(self):
-        assert self.are_elements_displayed(self._ingredients_modal_window_elements()), f'Не все элементы в модальном окне "Детали ингредиента" присутсвуют'
+        assert self.are_elements_displayed(self._ingredients_modal_window_elements()), f'Не все элементы в модальном окне "Детали ингредиента" присутствуют'
 
     @allure.step('Проверяем, что на странице закрылось модальное окно "Детали ингредиента"')
     def not_assert_ingredients_modal_window_element(self):
-        assert self.wait_until_element_disappears(self.main_locators.MODAL_TITLE), f'Модальное окно "Детали ингредиента не закрылось'
+        assert self.wait_until_element_disappears(self.main_locators.MODAL_TITLE), f'Модальное окно "Детали ингредиента" не закрылось'
 
     @allure.step('Получить значение счетчика у флюоресцентной булки')
     def get_fluorescent_bun_counter_value(self):
@@ -86,15 +88,31 @@ class MainPage(BasePage):
 
     @allure.step('Получить реальный номер заказа (не 9999)')
     def get_real_order_number(self):
-        # Ждем 5 секунд реальный номер
-        for _ in range(5):
-            try:
-                text = self.get_text(self.main_locators.TOTAL_ORDERS)
-                number = int(text.strip())
-                if number != 9999 and number > 1000:
-                    return number
-
-            except Exception:
-                pass
-
-        return 0
+        """Получает номер только что созданного заказа с использованием WebDriverWait"""
+        try:
+            # Определяем условие для ожидания
+            def is_real_order_number(driver):
+                try:
+                    text = self.get_text(self.main_locators.TOTAL_ORDERS)
+                    number = int(text.strip())
+                    # Ждем пока номер не станет отличным от 9999 и больше 1000
+                    return number != 9999 and number > 1000
+                except (ValueError, AttributeError):
+                    return False
+            
+            # Используем WebDriverWait с явным ожиданием (до 10 секунд)
+            WebDriverWait(self.driver, 10).until(is_real_order_number)
+            
+            # Получаем финальный номер заказа
+            text = self.get_text(self.main_locators.TOTAL_ORDERS)
+            order_number = int(text.strip())
+            
+            return order_number
+            
+        except TimeoutException:
+            # Логируем для отладки
+            print("Внимание: не удалось получить реальный номер заказа в течение 10 секунд")
+            return 0
+        except Exception as e:
+            print(f"Ошибка при получении номера заказа: {str(e)}")
+            return 0
